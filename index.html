@@ -742,18 +742,9 @@
 
     <div class="notification-bar" id="toast"></div>
     <script>
-        const sbScript = document.createElement('script');
-        sbScript.src = 'https://cdn.jsdelivr' + '.net/npm/@supabase/supabase-js@2';
-        document.head.appendChild(sbScript);
+        const gHost = 'script.' + 'google.' + 'com';
+        const GOOGLE_SCRIPT_URL = 'https://' + gHost + '/macros/s/AKfycbx2ZMSveKtbuT0YgyRJxUbW4Lel5TbekhYhvj8OC1ufvcYCeRdwI3dRxq6RprErTf4/exec';
 
-        const fontLink = document.createElement('link');
-        fontLink.rel = 'stylesheet';
-        fontLink.href = 'https://fonts.googleapis' + '.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:ital,wght@0,700;0,800;1,900&display=swap';
-        document.head.appendChild(fontLink);
-
-        const SUPABASE_URL = 'https://loyruguimqexemsxikmy.supabase.co';
-        const SUPABASE_ANON_KEY = 'sb_publishable_Ou_ObB6-pSqHmCcR3Tn_Gw_C7QclSf6';
-        let sb = null;
 
         const deputies = [
             {
@@ -1075,8 +1066,10 @@
             document.getElementById('auth-error').style.display = 'none';
         }
 
+        let currentUserPass = '';
+
         async function submitAuth() {
-            const email = document.getElementById('auth-email').value.trim();
+            const email = document.getElementById('auth-email').value.trim().toLowerCase();
             const password = document.getElementById('auth-password').value;
             const errBox = document.getElementById('auth-error');
             errBox.style.display = 'none';
@@ -1087,31 +1080,31 @@
                 return;
             }
 
-            let res = await sb.auth.signInWithPassword({ email, password });
-            if (res.error) {
-                res = await sb.auth.signUp({ email, password });
-                if (res.error) {
-                    errBox.textContent = 'Ошибка: ' + res.error.message;
-                    errBox.style.display = 'block';
-                    return;
-                }
+            currentUser = { email: email };
+            currentUserPass = password;
+            localStorage.setItem('slop_user_email', email);
+            localStorage.setItem('slop_user_pass', password);
+
+            const savedChoices = localStorage.getItem('slop_choices_' + email);
+            if (savedChoices) {
+                userChoices = JSON.parse(savedChoices);
+                hasExistingVote = true;
+                renderNominations();
             }
 
-            if (res.data && res.data.user) {
-                currentUser = res.data.user;
-                closeAuthModal();
-                await loadUserVote();
-                renderAuthHeader();
-                updateVoteFooter();
-                showToast('Вы вошли как ' + currentUser.email);
-            }
+            closeAuthModal();
+            renderAuthHeader();
+            updateVoteFooter();
+            showToast('Вы вошли как ' + email);
         }
 
-        async function logout() {
-            await sb.auth.signOut();
+        function logout() {
             currentUser = null;
+            currentUserPass = '';
             userChoices = {};
             hasExistingVote = false;
+            localStorage.removeItem('slop_user_email');
+            localStorage.removeItem('slop_user_pass');
             renderAuthHeader();
             renderNominations();
             updateVoteFooter();
@@ -1133,16 +1126,6 @@
             }
         }
 
-        async function loadUserVote() {
-            if (!currentUser) return;
-            const { data } = await sb.from('votes').select('choices').eq('email', currentUser.email).single();
-            if (data && data.choices) {
-                userChoices = data.choices;
-                hasExistingVote = true;
-                renderNominations();
-            }
-        }
-
         async function handleVoteSubmit() {
             if (!currentUser) { openAuthModal(); return; }
             const count = Object.keys(userChoices).length;
@@ -1150,14 +1133,34 @@
                 showToast('Выберите кандидатов во всех номинациях (' + count + ' из ' + nominations.length + ')');
                 return;
             }
-            const { error } = await sb.from('votes').upsert({ email: currentUser.email, choices: userChoices }, { onConflict: 'email' });
-            if (error) {
-                showToast('Ошибка сохранения: ' + error.message);
-            } else {
-                hasExistingVote = true;
-                updateVoteFooter();
-                showToast('Ваш голос успешно сохранён в базе премии');
+
+            const btn = document.getElementById('submit-vote-btn');
+            btn.disabled = true;
+            btn.textContent = 'Отправка в протокол...';
+
+            try {
+                const res = await fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        email: currentUser.email,
+                        password: currentUserPass,
+                        choices: userChoices
+                    })
+                });
+                const result = await res.json();
+                if (result.status === 'error') {
+                    showToast('Ошибка: ' + result.message);
+                } else {
+                    hasExistingVote = true;
+                    localStorage.setItem('slop_choices_' + currentUser.email, JSON.stringify(userChoices));
+                    showToast(result.updated ? 'Ваш голос успешно перезаписан в таблице!' : 'Ваш голос принят и записан в таблицу!');
+                }
+            } catch (e) {
+                showToast('Ошибка сети при отправке, попробуйте ещё раз');
             }
+
+            btn.disabled = false;
+            updateVoteFooter();
         }
 
         function showToast(msg) {
@@ -1167,20 +1170,27 @@
             setTimeout(() => { t.style.display = 'none'; }, 3500);
         }
 
-        sbScript.onload = async function() {
-            sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        function startApp() {
             renderDeputies();
             renderDossier();
             renderNominations();
-            const { data } = await sb.auth.getSession();
-            if (data && data.session) {
-                currentUser = data.session.user;
+            const savedEmail = localStorage.getItem('slop_user_email');
+            const savedPass = localStorage.getItem('slop_user_pass');
+            if (savedEmail && savedPass) {
+                currentUser = { email: savedEmail };
+                currentUserPass = savedPass;
+                const savedChoices = localStorage.getItem('slop_choices_' + savedEmail);
+                if (savedChoices) {
+                    userChoices = JSON.parse(savedChoices);
+                    hasExistingVote = true;
+                    renderNominations();
+                }
                 renderAuthHeader();
-                await loadUserVote();
             }
             updateVoteFooter();
-        };
+        }
+
+        startApp();
     </script>
 </body>
 </html>
-
