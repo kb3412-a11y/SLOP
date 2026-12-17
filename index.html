@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1280">
+    <title>SLOP AWARDS 2026 — Итоговое пленарное заседание</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <script src="https://jsdelivr.net"></script>
+    <style>
+        :root {
+            --bg-dark: #070b14;
+            --bg-gradient: radial-gradient(circle at 20% 15%, rgba(59, 75, 117, 0.28), transparent 45%),
+                           radial-gradient(circle at 80% 60%, rgba(37, 65, 138, 0.22), transparent 50%);
+            --glass-bg: rgba(16, 24, 42, 0.58);
+            --glass-bg-hover: rgba(24, 36, 62, 0.72);
+            --glass-border: rgba(114, 142, 212, 0.22);
+            --glass-border-active: rgba(138, 173, 255, 0.65);
+            --brand-blue: #3b4b75;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: var(--bg-gradient);
+            background-attachment: fixed;
+            color: var(--text-primary);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            min-width: 1200px;
+            line-height: 1.5;
+            padding-bottom: 100px;
+        }
+
+        .container {
+            width: 1180px;
+            margin: 0 auto;
+        }
+
+        header {
+            border-bottom: 1px solid var(--glass-border);
+            background: rgba(7, 11, 20, 0.78);
+            backdrop-filter: blur(16px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 18px 0;
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand-group {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .slop-logo {
+            height: 44px;
+            display: block;
+        }
+
+        .divider-v {
+            width: 1px;
+            height: 32px;
+            background: var(--glass-border);
+        }
+
+        .swinline-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(12, 16, 26, 0.9);
+            border: 1px solid rgba(255, 107, 0, 0.55);
+            padding: 7px 16px;
+            border-radius: 8px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .swinline-text {
+            font-size: 20px;
+            font-weight: 900;
+            font-style: italic;
+            letter-spacing: -0.02em;
+            color: #ffffff;
+            line-height: 1;
+        }
+
+        .swinline-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ff6b00;
+        }
+
+        .session-tag {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+        }
+
+        .auth-status-bar {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .user-email-label {
+            font-size: 13px;
+            color: var(--text-secondary);
+            background: rgba(59, 75, 117, 0.25);
+            border: 1px solid var(--glass-border);
+            padding: 8px 14px;
+            border-radius: 8px;
+        }
+
+        .btn {
+            background: var(--brand-blue);
+            color: #ffffff;
+            border: 1px solid rgba(138, 173, 255, 0.35);
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background 0.2s, border-color 0.2s;
+        }
+
+        .btn:hover {
+            background: #485c91;
+            border-color: rgba(138, 173, 255, 0.7);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--glass-border);
+            color: var(--text-secondary);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: #ffffff;
+        }
+        .section-heading {
+            margin-top: 48px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--glass-border);
+            padding-bottom: 14px;
+        }
+
+        .section-heading h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #ffffff;
+        }
+
+        .section-heading span {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--text-muted);
+        }
+
+        .deputies-layout {
+            display: grid;
+            grid-template-columns: 440px 1fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .deputies-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+
+        .deputy-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(14px);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 12px;
+            cursor: pointer;
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        .deputy-card:hover {
+            background: var(--glass-bg-hover);
+            border-color: rgba(138, 173, 255, 0.45);
+        }
+
+        .deputy-card.active {
+            background: rgba(59, 75, 117, 0.45);
+            border-color: var(--glass-border-active);
+        }
+
+        .deputy-photo-wrap {
+            width: 100%;
+            height: 210px;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #0d1322;
+            margin-bottom: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .deputy-photo-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            display: block;
+        }
+
+        .deputy-photo-wrap img.crop-vas {
+            transform: scale(1.36);
+            transform-origin: center 44%;
+        }
+
+        .deputy-name {
+            font-size: 15px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .deputy-role {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+
+        .dossier-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 14px;
+            padding: 32px;
+            position: sticky;
+            top: 96px;
+            min-height: 520px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .dossier-top {
+            display: flex;
+            gap: 24px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--glass-border);
+            margin-bottom: 24px;
+        }
+
+        .dossier-avatar {
+            width: 150px;
+            height: 190px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--glass-border);
+            flex-shrink: 0;
+            background: #0d1322;
+        }
+
+        .dossier-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+        }
+
+        .dossier-avatar img.crop-vas {
+            transform: scale(1.36);
+            transform-origin: center 44%;
+        }
+
+        .dossier-meta {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .dossier-badge {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #8aadff;
+            background: rgba(59, 75, 117, 0.35);
+            border: 1px solid var(--glass-border);
+            padding: 5px 10px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            width: fit-content;
+        }
+
+        .dossier-name {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 28px;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: #ffffff;
+            margin-bottom: 6px;
+        }
+
+        .dossier-sub {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .dossier-body-label {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .dossier-text {
+            font-size: 15px;
+            line-height: 1.7;
+            color: #e2e8f0;
+            white-space: pre-line;
+            max-height: 360px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        .dossier-text::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .dossier-text::-webkit-scrollbar-thumb {
+            background: var(--brand-blue);
+            border-radius: 4px;
+        }
+        .nominations-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .nom-item {
+            background: var(--glass-bg);
+            backdrop-filter: blur(14px);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: border-color 0.2s;
+        }
+
+        .nom-item.open {
+            border-color: var(--glass-border-active);
+        }
+
+        .nom-header {
+            padding: 20px 26px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            user-select: none;
+            transition: background 0.2s;
+        }
+
+        .nom-header:hover {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .nom-header-left {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .nom-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: rgba(59, 75, 117, 0.35);
+            border: 1px solid rgba(114, 142, 212, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6ea0ff;
+            flex-shrink: 0;
+        }
+
+        .nom-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 17px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #ffffff;
+        }
+
+        .nom-header-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .selected-pill {
+            font-size: 13px;
+            font-weight: 600;
+            color: #93c5fd;
+            background: rgba(59, 130, 246, 0.15);
+            border: 1px solid rgba(59, 130, 246, 0.35);
+            padding: 6px 14px;
+            border-radius: 6px;
+        }
+
+        .selected-pill.empty {
+            color: var(--text-muted);
+            background: rgba(255, 255, 255, 0.03);
+            border-color: var(--glass-border);
+        }
+
+        .chevron {
+            width: 20px;
+            height: 20px;
+            color: var(--text-secondary);
+            transition: transform 0.2s;
+        }
+
+        .nom-item.open .chevron {
+            transform: rotate(180deg);
+        }
+
+        .nom-body {
+            display: none;
+            padding: 0 26px 26px;
+            border-top: 1px solid rgba(114, 142, 212, 0.12);
+            padding-top: 22px;
+        }
+
+        .nom-item.open .nom-body {
+            display: block;
+        }
+
+        .candidates-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+
+        .candidate-btn {
+            background: rgba(10, 16, 30, 0.7);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            cursor: pointer;
+            text-align: left;
+            color: var(--text-primary);
+            transition: all 0.2s;
+        }
+
+        .candidate-btn:hover {
+            border-color: rgba(138, 173, 255, 0.5);
+            background: rgba(24, 36, 62, 0.8);
+        }
+
+        .candidate-btn.chosen {
+            background: rgba(59, 75, 117, 0.65);
+            border-color: #8aadff;
+        }
+
+        .cand-thumb {
+            width: 48px;
+            height: 48px;
+            border-radius: 8px;
+            overflow: hidden;
+            flex-shrink: 0;
+            background: #141e33;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .cand-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+        }
+
+        .cand-thumb img.crop-vas {
+            transform: scale(1.36);
+            transform-origin: center 44%;
+        }
+
+        .cand-info {
+            flex: 1;
+        }
+
+        .cand-name {
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1.35;
+        }
+
+        .radio-mark {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            border: 2px solid var(--text-muted);
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .candidate-btn.chosen .radio-mark {
+            border-color: #ffffff;
+            background: #ffffff;
+        }
+
+        .candidate-btn.chosen .radio-mark::after {
+            content: "";
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--brand-blue);
+        }
+
+        .vote-footer-panel {
+            margin-top: 40px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 14px;
+            padding: 28px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .vote-status-info h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 18px;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .vote-status-info p {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(4, 7, 14, 0.82);
+            backdrop-filter: blur(10px);
+            z-index: 500;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-box {
+            width: 440px;
+            background: #0f172a;
+            border: 1px solid var(--glass-border-active);
+            border-radius: 14px;
+            padding: 32px;
+        }
+
+        .modal-box h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 20px;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .modal-box p {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 22px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+        }
+
+        .form-group input {
+            width: 100%;
+            background: #070b14;
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            padding: 12px 14px;
+            color: #ffffff;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .form-group input:focus {
+            border-color: #8aadff;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 22px;
+        }
+
+        .modal-actions .btn {
+            flex: 1;
+        }
+
+        .auth-error {
+            color: #f87171;
+            font-size: 13px;
+            margin-top: 12px;
+            display: none;
+        }
+
+        .notification-bar {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: #1e293b;
+            border: 1px solid #60a5fa;
+            color: #ffffff;
+            padding: 14px 22px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 500;
+            z-index: 600;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-inner">
+            <div class="brand-group">
+                <svg class="slop-logo" viewBox="0 0 800 320" fill="none" xmlns="http://w3.org">
+                    <path d="M198 62C175 40 142 30 108 35C52 43 18 92 22 158C26 226 64 276 122 280C155 282 184 270 204 248L186 232C169 250 146 259 121 257C80 254 53 221 47 174L198 158L47 140C54 92 84 61 124 58C149 56 171 65 186 80L198 62Z" fill="#3b4b75"/>
+                    <path d="M242 36L278 44L308 278H242V36Z" fill="#3b4b75"/>
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M465 34C386 34 326 88 326 160C326 232 386 286 465 286C544 286 604 232 604 160C604 88 544 34 465 34ZM465 262C402 262 354 218 354 160C354 150 356 140 359 131C386 156 424 170 465 170C506 170 544 156 571 131C574 140 576 150 576 160C576 218 528 262 465 262Z" fill="#3b4b75"/>
+                    <path d="M636 36H696L768 104L674 196V278H636V36Z" fill="#3b4b75"/>
+                </svg>
+
+                <div class="swinline-badge">
+                    <span class="swinline-text">SWINLINE</span>
+                    <span class="swinline-dot"></span>
+                </div>
+
+                <div class="divider-v"></div>
+                <span class="session-tag">I Созыв • Итоговое заседание 2026</span>
+            </div>
+
+            <div class="auth-status-bar" id="auth-controls">
+                <button class="btn" onclick="openAuthModal()">Войти / Регистрация</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="section-heading">
+            <h2>Состав фракции и досье кандидатов</h2>
+            <span>Выберите депутата слева для просмотра анкеты</span>
+        </div>
+
+        <section class="deputies-layout">
+            <div class="deputies-grid" id="deputies-list"></div>
+            <div class="dossier-panel" id="dossier-panel"></div>
+        </section>
+
+        <div class="section-heading">
+            <h2>Бюллетень для голосования</h2>
+            <span>Нажмите на номинацию для открытия списка кандидатов</span>
+        </div>
+
+        <section class="nominations-list" id="nominations-list"></section>
+
+        <div class="vote-footer-panel">
+            <div class="vote-status-info">
+                <h3 id="vote-panel-title">Голосование требует авторизации</h3>
+                <p id="vote-panel-desc">Войдите по почте и паролю, чтобы зафиксировать или изменить свой выбор.</p>
+            </div>
+            <button class="btn" id="submit-vote-btn" onclick="handleVoteSubmit()">Войти и проголосовать</button>
+        </div>
+    </main>
+
+    <div class="modal-backdrop" id="auth-modal">
+        <div class="modal-box">
+            <h3>Авторизация ГОС-SLOP</h3>
+            <p>Введите любую почту и придумайте пароль. Если аккаунт уже создан, произойдёт вход с загрузкой вашего текущего голоса.</p>
+            <div class="form-group">
+                <label>Электронная почта</label>
+                <input type="email" id="auth-email" placeholder="deputat@mail.ru">
+            </div>
+            <div class="form-group">
+                <label>Пароль (минимум 6 символов)</label>
+                <input type="password" id="auth-password" placeholder="••••••">
+            </div>
+            <div class="auth-error" id="auth-error"></div>
+            <div class="modal-actions">
+                <button class="btn btn-outline" onclick="closeAuthModal()">Отмена</button>
+                <button class="btn" onclick="submitAuth()">Продолжить</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="notification-bar" id="toast"></div>
+    <script>
+        const sbScript = document.createElement('script');
+        sbScript.src = 'https://cdn.jsdelivr' + '.net/npm/@supabase/supabase-js@2';
+        document.head.appendChild(sbScript);
+
+        const fontLink = document.createElement('link');
+        fontLink.rel = 'stylesheet';
+        fontLink.href = 'https://fonts.googleapis' + '.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:ital,wght@0,700;0,800;1,900&display=swap';
+        document.head.appendChild(fontLink);
+
+        const SUPABASE_URL = 'https://loyruguimqexemsxikmy' + '.supabase.co';
+        const SUPABASE_ANON_KEY = 'sb_publishable_Ou_ObB6-pSqHmCcR3Tn_Gw_C7QclSf6';
+        let sb = null;
+
+        const deputies = [
+            {
+                id: 'ivan',
+                name: 'Иван',
+                role: 'Депутат фракции SLOP',
+                photo: 'ivan.png',
+                cropVas: false,
+                dossier: 'златовласка'
+            },
+            {
+                id: 'alisa',
+                name: 'Алиса',
+                role: 'Депутат фракции SLOP',
+                photo: 'alisa.png',
+                cropVas: false,
+                dossier: 'девочка в возрасте 12 лет, единственное что интересует это любые виды творчества, особенно рисование. мне тяжело дается школа и я все время бегаю переписывать свои двойки тройки, часто загоняюсь по поводу оценок, внешнего вида, и вообще всего потому что я чуть чуть все таки тревожник. я очень не стабильная и мое мнение очень часто меняется, по этому я часто переобуваюсь, и из за этого лучше однозначного мнения от меня не ждать, потому что изменится оно может через дня три, или хоть завтра. раньше пыталась одеваться хоть чуть неформально, щас приближенно к какому рандом подростку которому лень выбирать че надеть.'
+            },
+            {
+                id: 'vas',
+                name: 'Вась',
+                role: 'Депутат фракции SLOP',
+                photo: 'vas.png',
+                cropVas: true,
+                dossier: 'Дэдли паркур киллер дарк бравл старс ассасин сталкер снайпер 2012'
+            },
+            {
+                id: 'kirups',
+                name: 'Кирупс',
+                role: 'Депутат фракции SLOP',
+                photo: 'kirups.png',
+                cropVas: false,
+                dossier: 'Представляю лицо женщин,\n\nкогда небоскрёбы рушатся, мосты обваливаются, дороги превращаются в руины, а строить и ремонтировать их больше некому. Когда электростанции выходят из строя, вся страна погружается в вечную тьму, а системы водоснабжения разрушаются, оставляя миллионы людей без воды. Когда мусорные свалки разрастаются, канализация засоряется, города тонут в грязи и смраде, потому что некому всё это убирать.\nИх лицо, когда заводы останавливаются, магазины пустеют, логистика рушится, а еды и товаров больше никто не производит. Когда метро перестаёт работать, поезда ржавеют на путях, аэропорты заброшены, самолёты стоят без движения, а транспортная система мира разваливается. Когда добыча нефти прекращается, бензин исчезает, электричество становится редкостью, а весь современный мир скатывается в доиндустриальную эпоху.\nИх лицо, когда мобильная связь отключается, интернет пропадает, спутники выходят из строя, и мир погружается в информационный хаос. Когда банки закрываются, биржи рушатся, деньги теряют ценность, а экономика погружается в необратимый кризис. Когда медицинская система коллапсирует, больницы закрываются, сложные операции становятся невозможными, а миллионы людей умирают без врачей.\nИх лицо, когда преступность достигает апогея, полицейских больше нет, а безопасность превращается в роскошь. Когда армии исчезают, границы размываются, государства теряют суверенитет, и чужие страны беспрепятственно начинают захват территорий. Когда правительства больше не способны управлять, законы теряют силу, и мир погружается в хаос. а Роналду садится на конус'
+            },
+            {
+                id: 'maryano',
+                name: 'Марьяно',
+                role: 'Депутат фракции SLOP',
+                photo: 'maryano.png',
+                cropVas: false,
+                dossier: 'я cook олд'
+            },
+            {
+                id: 'sanyo',
+                name: 'Саньё',
+                role: 'Депутат фракции SLOP',
+                photo: 'sanyo.png',
+                cropVas: false,
+                dossier: 'лох цветочный'
+            },
+            {
+                id: 'andre',
+                name: 'Андрэ',
+                role: 'Депутат фракции SLOP',
+                photo: 'andre.png',
+                cropVas: false,
+                dossier: 'Россия, Путин, победа'
+            }
+        ];
+
+        const icons = {
+            roblox: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2" transform="rotate(14 12 12)"/><rect x="10" y="10" width="4" height="4" transform="rotate(14 12 12)"/></svg>',
+            memer: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>',
+            king: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18h18M4 15l2-9 6 5 6-5 2 9H4z"/></svg>',
+            queen: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 17h16M5 14l2-7 5 4 5-4 2 7H5z"/><circle cx="12" cy="4" r="1.5"/></svg>',
+            zavoz: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+            brawl: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="11" r="7"/><path d="M9 18v3h6v-3"/><circle cx="9.5" cy="10.5" r="1"/><circle cx="14.5" cy="10.5" r="1"/></svg>',
+            trophy: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4a2 2 0 0 1-2-2V5h4M18 9h2a2 2 0 0 0 2-2V5h-4M6 4h12v6a6 6 0 0 1-12 0V4zM12 16v4M8 20h8"/></svg>'
+        };
+        const nominations = [
+            {
+                id: 'roblox',
+                title: 'Игрок Роблокс года',
+                icon: icons.roblox,
+                options: [
+                    { label: 'Иван', deputyId: 'ivan' },
+                    { label: 'Алиса', deputyId: 'alisa' },
+                    { label: 'Вась', deputyId: 'vas' },
+                    { label: 'Кирупс', deputyId: 'kirups' },
+                    { label: 'Марьяно', deputyId: 'maryano' }
+                ]
+            },
+            {
+                id: 'memer',
+                title: 'Мемер года',
+                icon: icons.memer,
+                options: [
+                    { label: 'Иван', deputyId: 'ivan' },
+                    { label: 'Алиса', deputyId: 'alisa' },
+                    { label: 'Вась', deputyId: 'vas' },
+                    { label: 'Кирупс', deputyId: 'kirups' },
+                    { label: 'Марьяно', deputyId: 'maryano' },
+                    { label: 'Саньё', deputyId: 'sanyo' }
+                ]
+            },
+            {
+                id: 'slop_king',
+                title: 'SLOP King',
+                icon: icons.king,
+                options: [
+                    { label: 'Иван', deputyId: 'ivan' },
+                    { label: 'Кирупс', deputyId: 'kirups' },
+                    { label: 'Саньё', deputyId: 'sanyo' }
+                ]
+            },
+            {
+                id: 'slop_queen',
+                title: 'SLOP Queen',
+                icon: icons.queen,
+                options: [
+                    { label: 'Алиса', deputyId: 'alisa' },
+                    { label: 'Вась', deputyId: 'vas' },
+                    { label: 'Марьяно', deputyId: 'maryano' }
+                ]
+            },
+            {
+                id: 'zavoz',
+                title: 'Завоз года',
+                icon: icons.zavoz,
+                options: [
+                    { label: 'Трэп-хата 12.12', deputyId: null },
+                    { label: 'Косплей Саши и Вась на Хоумлендера-Окси и китайца-Артемия', deputyId: null },
+                    { label: 'Попытка Кирилла утопления в ручейке', deputyId: 'kirups' }
+                ]
+            },
+            {
+                id: 'brawl',
+                title: 'Brawl Stars игрок года',
+                icon: icons.brawl,
+                options: [
+                    { label: 'Иван', deputyId: 'ivan' },
+                    { label: 'Алиса', deputyId: 'alisa' },
+                    { label: 'Вась', deputyId: 'vas' },
+                    { label: 'Кирупс', deputyId: 'kirups' },
+                    { label: 'Марьяно', deputyId: 'maryano' },
+                    { label: 'Саньё', deputyId: 'sanyo' },
+                    { label: 'Андрэ', deputyId: 'andre' }
+                ]
+            },
+            {
+                id: 'meme_year',
+                title: 'Мем года',
+                icon: icons.trophy,
+                options: [
+                    { label: 'Насильственные удары сосками', deputyId: null },
+                    { label: 'Эдвард руки-пенисы', deputyId: null },
+                    { label: 'Майкл пидр', deputyId: null },
+                    { label: 'Кривая ебучка Марьяны', deputyId: 'maryano' },
+                    { label: 'Фуууу Финя ваняешь пиздец', deputyId: null },
+                    { label: 'Иван большие дойки', deputyId: 'ivan' },
+                    { label: 'Анальный дебошир', deputyId: null }
+                ]
+            }
+        ];
+
+        let currentUser = null;
+        let selectedDeputyId = 'ivan';
+        let userChoices = {};
+        let hasExistingVote = false;
+
+        function el(tag, cls, text) {
+            const node = document.createElement(tag);
+            if (cls) node.className = cls;
+            if (text !== undefined) node.textContent = text;
+            return node;
+        }
+
+        function renderDeputies() {
+            const list = document.getElementById('deputies-list');
+            list.innerHTML = '';
+            deputies.forEach(dep => {
+                const card = el('div', 'deputy-card' + (dep.id === selectedDeputyId ? ' active' : ''));
+                card.onclick = () => selectDeputy(dep.id);
+
+                const wrap = el('div', 'deputy-photo-wrap');
+                const img = el('img', dep.cropVas ? 'crop-vas' : '');
+                img.src = dep.photo;
+                img.alt = dep.name;
+                wrap.appendChild(img);
+
+                card.appendChild(wrap);
+                card.appendChild(el('div', 'deputy-name', dep.name));
+                card.appendChild(el('div', 'deputy-role', dep.role));
+                list.appendChild(card);
+            });
+        }
+
+        function renderDossier() {
+            const dep = deputies.find(d => d.id === selectedDeputyId);
+            const panel = document.getElementById('dossier-panel');
+            panel.innerHTML = '';
+
+            const top = el('div', 'dossier-top');
+            const avatar = el('div', 'dossier-avatar');
+            const img = el('img', dep.cropVas ? 'crop-vas' : '');
+            img.src = dep.photo;
+            img.alt = dep.name;
+            avatar.appendChild(img);
+
+            const meta = el('div', 'dossier-meta');
+            const num = deputies.indexOf(dep) + 1;
+            meta.appendChild(el('span', 'dossier-badge', 'Официальное досье № 0' + num));
+            meta.appendChild(el('div', 'dossier-name', dep.name));
+            meta.appendChild(el('div', 'dossier-sub', dep.role + ' • Созыв 2026'));
+
+            top.appendChild(avatar);
+            top.appendChild(meta);
+            panel.appendChild(top);
+            panel.appendChild(el('div', 'dossier-body-label', 'Предвыборная характеристика и тезисы'));
+            panel.appendChild(el('div', 'dossier-text', dep.dossier));
+        }
+
+        function selectDeputy(id) {
+            selectedDeputyId = id;
+            renderDeputies();
+            renderDossier();
+        }
+        function renderNominations() {
+            const container = document.getElementById('nominations-list');
+            container.innerHTML = '';
+
+            nominations.forEach(nom => {
+                const chosenLabel = userChoices[nom.id];
+                const item = el('div', 'nom-item');
+                item.id = 'nom-' + nom.id;
+
+                const header = el('div', 'nom-header');
+                header.onclick = () => toggleNomination(nom.id);
+
+                const left = el('div', 'nom-header-left');
+                const iconBox = el('div', 'nom-icon');
+                iconBox.innerHTML = nom.icon;
+                left.appendChild(iconBox);
+                left.appendChild(el('div', 'nom-title', nom.title));
+
+                const right = el('div', 'nom-header-right');
+                const pill = el('span', 'selected-pill' + (chosenLabel ? '' : ' empty'), chosenLabel ? ('Выбрано: ' + chosenLabel) : 'Не выбрано');
+                right.appendChild(pill);
+                right.insertAdjacentHTML('beforeend', '<svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>');
+
+                header.appendChild(left);
+                header.appendChild(right);
+
+                const body = el('div', 'nom-body');
+                const grid = el('div', 'candidates-grid');
+
+                nom.options.forEach(opt => {
+                    const dep = deputies.find(d => d.id === opt.deputyId);
+                    const isChosen = chosenLabel === opt.label;
+                    const btn = el('button', 'candidate-btn' + (isChosen ? ' chosen' : ''));
+                    btn.type = 'button';
+                    btn.onclick = () => pickOption(nom.id, opt.label);
+
+                    if (dep) {
+                        const thumb = el('div', 'cand-thumb');
+                        const img = el('img', dep.cropVas ? 'crop-vas' : '');
+                        img.src = dep.photo;
+                        img.alt = opt.label;
+                        thumb.appendChild(img);
+                        btn.appendChild(thumb);
+                    }
+
+                    const info = el('div', 'cand-info');
+                    info.appendChild(el('div', 'cand-name', opt.label));
+                    btn.appendChild(info);
+                    btn.appendChild(el('div', 'radio-mark'));
+                    grid.appendChild(btn);
+                });
+
+                body.appendChild(grid);
+                item.appendChild(header);
+                item.appendChild(body);
+                container.appendChild(item);
+            });
+        }
+
+        function toggleNomination(nomId) {
+            const target = document.getElementById('nom-' + nomId);
+            const isOpen = target.classList.contains('open');
+            document.querySelectorAll('.nom-item').forEach(x => x.classList.remove('open'));
+            if (!isOpen) target.classList.add('open');
+        }
+
+        function pickOption(nomId, label) {
+            if (!currentUser) {
+                openAuthModal();
+                return;
+            }
+            userChoices[nomId] = label;
+            const openIds = Array.from(document.querySelectorAll('.nom-item.open')).map(x => x.id);
+            renderNominations();
+            openIds.forEach(id => document.getElementById(id)?.classList.add('open'));
+            updateVoteFooter();
+        }
+
+        function updateVoteFooter() {
+            const title = document.getElementById('vote-panel-title');
+            const desc = document.getElementById('vote-panel-desc');
+            const btn = document.getElementById('submit-vote-btn');
+            const count = Object.keys(userChoices).length;
+            const total = nominations.length;
+
+            if (!currentUser) {
+                title.textContent = 'Голосование требует авторизации';
+                desc.textContent = 'Войдите по почте и паролю, чтобы зафиксировать или изменить свой выбор.';
+                btn.textContent = 'Войти и проголосовать';
+                return;
+            }
+            title.textContent = 'Заполнено номинаций: ' + count + ' из ' + total;
+            desc.textContent = hasExistingVote
+                ? 'Ваш предыдущий бюллетень загружен. Вы можете изменить выбор и перезаписать голос.'
+                : 'Выберите кандидатов во всех категориях и подтвердите свой бюллетень.';
+            btn.textContent = hasExistingVote ? 'Сохранить обновлённый голос' : 'Отправить бюллетень';
+        }
+
+        function openAuthModal() { document.getElementById('auth-modal').classList.add('open'); }
+        function closeAuthModal() {
+            document.getElementById('auth-modal').classList.remove('open');
+            document.getElementById('auth-error').style.display = 'none';
+        }
+
+        async function submitAuth() {
+            const email = document.getElementById('auth-email').value.trim();
+            const password = document.getElementById('auth-password').value;
+            const errBox = document.getElementById('auth-error');
+            errBox.style.display = 'none';
+
+            if (!email || password.length < 6) {
+                errBox.textContent = 'Укажите корректную почту и пароль от 6 символов.';
+                errBox.style.display = 'block';
+                return;
+            }
+
+            let res = await sb.auth.signInWithPassword({ email, password });
+            if (res.error) {
+                res = await sb.auth.signUp({ email, password });
+                if (res.error) {
+                    errBox.textContent = 'Ошибка: ' + res.error.message;
+                    errBox.style.display = 'block';
+                    return;
+                }
+            }
+
+            if (res.data && res.data.user) {
+                currentUser = res.data.user;
+                closeAuthModal();
+                await loadUserVote();
+                renderAuthHeader();
+                updateVoteFooter();
+                showToast('Вы вошли как ' + currentUser.email);
+            }
+        }
+
+        async function logout() {
+            await sb.auth.signOut();
+            currentUser = null;
+            userChoices = {};
+            hasExistingVote = false;
+            renderAuthHeader();
+            renderNominations();
+            updateVoteFooter();
+            showToast('Вы вышли из системы');
+        }
+
+        function renderAuthHeader() {
+            const bar = document.getElementById('auth-controls');
+            bar.innerHTML = '';
+            if (currentUser) {
+                bar.appendChild(el('span', 'user-email-label', currentUser.email));
+                const outBtn = el('button', 'btn btn-outline', 'Выйти');
+                outBtn.onclick = logout;
+                bar.appendChild(outBtn);
+            } else {
+                const inBtn = el('button', 'btn', 'Войти / Регистрация');
+                inBtn.onclick = openAuthModal;
+                bar.appendChild(inBtn);
+            }
+        }
+
+        async function loadUserVote() {
+            if (!currentUser) return;
+            const { data } = await sb.from('votes').select('choices').eq('email', currentUser.email).single();
+            if (data && data.choices) {
+                userChoices = data.choices;
+                hasExistingVote = true;
+                renderNominations();
+            }
+        }
+
+        async function handleVoteSubmit() {
+            if (!currentUser) { openAuthModal(); return; }
+            const count = Object.keys(userChoices).length;
+            if (count < nominations.length) {
+                showToast('Выберите кандидатов во всех номинациях (' + count + ' из ' + nominations.length + ')');
+                return;
+            }
+            const { error } = await sb.from('votes').upsert({ email: currentUser.email, choices: userChoices }, { onConflict: 'email' });
+            if (error) {
+                showToast('Ошибка сохранения: ' + error.message);
+            } else {
+                hasExistingVote = true;
+                updateVoteFooter();
+                showToast('Ваш голос успешно сохранён в базе премии');
+            }
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.style.display = 'block';
+            setTimeout(() => { t.style.display = 'none'; }, 3500);
+        }
+
+        sbScript.onload = async function() {
+            sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+            renderDeputies();
+            renderDossier();
+            renderNominations();
+            const { data } = await sb.auth.getSession();
+            if (data && data.session) {
+                currentUser = data.session.user;
+                renderAuthHeader();
+                await loadUserVote();
+            }
+            updateVoteFooter();
+        };
+    </script>
+</body>
+</html>
+
